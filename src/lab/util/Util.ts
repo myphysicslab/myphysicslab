@@ -253,9 +253,18 @@ static createImage(url: string, width: number, opt_height?: number) {
 * @param opt_write whether the global is writable
 */
 static defineGlobal(n: string, v: any, opt_write?: boolean) {
+  const hasOwn = Object.prototype.hasOwnProperty.call(globalThis, n);
+  if (hasOwn) {
+    const d = Object.getOwnPropertyDescriptor(globalThis, n);
+    if (d?.writable && opt_write) {
+      (globalThis as Record<string, unknown>)[n] = v;
+    }
+    return;
+  }
   Object.defineProperty(globalThis, n, {
     value: v,
     writable: opt_write ? true : false,
+    configurable: true,
   });
 };
 
