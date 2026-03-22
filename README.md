@@ -1,4 +1,6 @@
 myPhysicsLab README
+
+[![gitcgr](https://gitcgr.com/badge/myphysicslab/myphysicslab.svg)](https://gitcgr.com/myphysicslab/myphysicslab)
 ===================
 myPhysicsLab provides JavaScript classes to build real-time interactive
 animated physics simulations.
